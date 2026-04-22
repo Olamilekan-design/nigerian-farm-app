@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zainab Farms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <h1>🇳🇬 Zainab Farms</h1>
+      <ul class="nav-links">
+        <li><a onclick="showPage('inventory')" id="nav-inventory" class="active">Inventory</a></li>
+        <li><a onclick="showPage('production')" id="nav-production">Production</a></li>
+        <li><a onclick="showPage('sales')" id="nav-sales">Sales</a></li>
+        <li><a onclick="showPage('tasks')" id="nav-tasks">Tasks</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Inventory Page -->
+    <div id="inventory" class="page active">
+      <div class="page-header">
+        <h2>📦 Crop Inventory</h2>
+        <p>Manage your farm produce stock and pricing</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="stat-card">
+          <h3>Total Crops</h3>
+          <div class="value" id="inv-total-crops">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Units</h3>
+          <div class="value" id="inv-total-units">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Value</h3>
+          <div class="value" id="inv-total-value">₦0</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Crop Name</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Price/Unit</th>
+              <th>Total Value</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table"></tbody>
+        </table>
+      </div>
+
+      <button class="btn btn-primary" onclick="toggleInventoryForm()">+ Add New Crop</button>
+
+      <div id="inventory-form" class="form-section" style="display: none;">
+        <h3>Add New Crop</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Crop Name</label>
+            <select id="inv-name">
+              <option value="">Select Crop</option>
+              <option value="Cassava">Cassava (Yam)</option>
+              <option value="Yam">Yam (Soro)</option>
+              <option value="Maize">Maize (Masara)</option>
+              <option value="Rice">Rice (Shinkafa)</option>
+              <option value="Beans">Beans (Wake)</option>
+              <option value="Tomatoes">Tomatoes (Tumatir)</option>
+              <option value="Peppers">Peppers (Tattasai)</option>
+              <option value="Onions">Onions (Albasa)</option>
+              <option value="Okra">Okra (Okro)</option>
+              <option value="Spinach">Spinach (Efo Tete)</option>
+              <option value="Groundnut">Groundnut (Gyada)</option>
+              <option value="Cowpea">Cowpea (Ayame)</option>
+              <option value="Sorghum">Sorghum (Da)</option>
+              <option value="Millet">Millet (Gero)</option>
+              <option value="Sweet Potato">Sweet Potato (Dankali)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="inv-quantity" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>Unit</label>
+            <select id="inv-unit">
+              <option value="bags">Bags</option>
+              <option value="bundles">Bundles</option>
+              <option value="tons">Tons</option>
+              <option value="kg">Kilograms</option>
+              <option value="tubers">Tubers</option>
+              <option value="crates">Crates</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price per Unit (₦)</label>
+            <input type="number" id="inv-price" placeholder="0.00" step="0.01">
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary" onclick="addInventory()">Add Crop</button>
+          <button class="btn btn-secondary" onclick="toggleInventoryForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Production Page -->
+    <div id="production" class="page">
+      <div class="page-header">
+        <h2>🌱 Production Tracking</h2>
+        <p>Track harvest and production data</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="stat-card">
+          <h3>Total Harvests</h3>
+          <div class="value" id="prod-total-harvests">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Units Produced</h3>
+          <div class="value" id="prod-total-units">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Crops Produced</h3>
+          <div class="value" id="prod-crops-count">0</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Crop</th>
+              <th>Farm/Location</th>
+              <th>Quantity</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="production-table"></tbody>
+        </table>
+      </div>
+
+      <button class="btn btn-primary" onclick="toggleProductionForm()">+ Add Production</button>
+
+      <div id="production-form" class="form-section" style="display: none;">
+        <h3>Add New Production Record</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Crop</label>
+            <select id="prod-crop">
+              <option value="">Select Crop</option>
+              <option value="Cassava">Cassava (Yam)</option>
+              <option value="Yam">Yam (Soro)</option>
+              <option value="Maize">Maize (Masara)</option>
+              <option value="Rice">Rice (Shinkafa)</option>
+              <option value="Beans">Beans (Wake)</option>
+              <option value="Tomatoes">Tomatoes (Tumatir)</option>
+              <option value="Peppers">Peppers (Tattasai)</option>
+              <option value="Onions">Onions (Albasa)</option>
+              <option value="Okra">Okra (Okro)</option>
+              <option value="Spinach">Spinach (Efo Tete)</option>
+              <option value="Groundnut">Groundnut (Gyada)</option>
+              <option value="Cowpea">Cowpea (Ayame)</option>
+              <option value="Sorghum">Sorghum (Da)</option>
+              <option value="Millet">Millet (Gero)</option>
+              <option value="Sweet Potato">Sweet Potato (Dankali)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="prod-date">
+          </div>
+          <div class="form-group">
+            <label>Farm/Location</label>
+            <select id="prod-field">
+              <option value="">Select Location</option>
+              <option value="Ogun State Farm">Ogun State Farm</option>
+              <option value="Oyo State Farm">Oyo State Farm</option>
+              <option value="Kano Farm">Kano Farm</option>
+              <option value="Delta Farm">Delta Farm</option>
+              <option value="Enugu Farm">Enugu Farm</option>
+              <option value="Abuja Farm">Abuja Farm</option>
+              <option value="Kogi Farm">Kogi Farm</option>
+              <option value="Niger Farm">Niger Farm</option>
+              <option value="Home Farm">Home Farm</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="prod-quantity" placeholder="0">
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Notes</label>
+            <input type="text" id="prod-notes" placeholder="Optional notes">
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary" onclick="addProduction()">Add Record</button>
+          <button class="btn btn-secondary" onclick="toggleProductionForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sales Page -->
+    <div id="sales" class="page">
+      <div class="page-header">
+        <h2>💰 Sales Reporting</h2>
+        <p>Track sales and revenue</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="stat-card">
+          <h3>Total Sales</h3>
+          <div class="value" id="sales-total-count">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Revenue</h3>
+          <div class="value" id="sales-total-revenue">₦0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Avg Price/Unit</h3>
+          <div class="value" id="sales-avg-price">₦0</div>
+        </div>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Crop</th>
+              <th>Buyer</th>
+              <th>Quantity</th>
+              <th>Revenue</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="sales-table"></tbody>
+        </table>
+      </div>
+
+      <button class="btn btn-primary" onclick="toggleSalesForm()">+ Add Sale</button>
+
+      <div id="sales-form" class="form-section" style="display: none;">
+        <h3>Record New Sale</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Crop</label>
+            <select id="sale-crop">
+              <option value="">Select Crop</option>
+              <option value="Cassava">Cassava (Yam)</option>
+              <option value="Yam">Yam (Soro)</option>
+              <option value="Maize">Maize (Masara)</option>
+              <option value="Rice">Rice (Shinkafa)</option>
+              <option value="Beans">Beans (Wake)</option>
+              <option value="Tomatoes">Tomatoes (Tumatir)</option>
+              <option value="Peppers">Peppers (Tattasai)</option>
+              <option value="Onions">Onions (Albasa)</option>
+              <option value="Okra">Okra (Okro)</option>
+              <option value="Spinach">Spinach (Efo Tete)</option>
+              <option value="Groundnut">Groundnut (Gyada)</option>
+              <option value="Cowpea">Cowpea (Ayame)</option>
+              <option value="Sorghum">Sorghum (Da)</option>
+              <option value="Millet">Millet (Gero)</option>
+              <option value="Sweet Potato">Sweet Potato (Dankali)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="sale-date">
+          </div>
+          <div class="form-group">
+            <label>Buyer</label>
+            <select id="sale-buyer">
+              <option value="">Select Buyer</option>
+              <option value="Local Market">Local Market</option>
+              <option value="Wholesaler">Wholesaler</option>
+              <option value="Restaurant">Restaurant</option>
+              <option value="Food Processing Co">Food Processing Co</option>
+              <option value="Export">Export</option>
+              <option value="Direct Customer">Direct Customer</option>
+              <option value="Cooperative">Cooperative</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="sale-quantity" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>Revenue (₦)</label>
+            <input type="number" id="sale-revenue" placeholder="0.00" step="0.01">
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary" onclick="addSale()">Add Sale</button>
+          <button class="btn btn-secondary" onclick="toggleSalesForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tasks Page -->
+    <div id="tasks" class="page">
+      <div class="page-header">
+        <h2>📋 Farm Task Scheduling</h2>
+        <p>Manage farm activities and deadlines</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="stat-card">
+          <h3>Total Tasks</h3>
+          <div class="value" id="tasks-total">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Pending</h3>
+          <div class="value" id="tasks-pending" style="color: var(--warning-color);">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Completed</h3>
+          <div class="value" id="tasks-completed" style="color: var(--success-color);">0</div>
+        </div>
+      </div>
+
+      <div class="filter-buttons">
+        <button class="btn btn-primary" onclick="filterTasks('all')">All</button>
+        <button class="btn btn-secondary" onclick="filterTasks('Pending')">Pending</button>
+        <button class="btn btn-secondary" onclick="filterTasks('Completed')">Completed</button>
+      </div>
+
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Date</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-table"></tbody>
+        </table>
+      </div>
+
+      <button class="btn btn-primary" onclick="toggleTasksForm()">+ Add Task</button>
+
+      <div id="tasks-form" class="form-section" style="display: none;">
+        <h3>Add New Task</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Task Description</label>
+            <select id="task-desc">
+              <option value="">Select Task</option>
+              <option value="Plant Cassava">Plant Cassava</option>
+              <option value="Harvest Yam">Harvest Yam</option>
+              <option value="Apply Fertilizer">Apply Fertilizer</option>
+              <option value="Irrigation/Watering">Irrigation/Watering</option>
+              <option value="Pest Control">Pest Control</option>
+              <option value="Weeding">Weeding</option>
+              <option value="Land Preparation">Land Preparation</option>
+              <option value="Buy Seeds/Seedlings">Buy Seeds/Seedlings</option>
+              <option value="Transport Produce">Transport Produce</option>
+              <option value="Sell at Market">Sell at Market</option>
+              <option value="Record Keeping">Record Keeping</option>
+              <option value="Equipment Maintenance">Equipment Maintenance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="task-date">
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="task-priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+          <button class="btn btn-secondary" onclick="toggleTasksForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Data Storage - Nigerian Crops
+    let inventory = [
+      { id: 1, name: 'Cassava', quantity: 50, price: 15000, unit: 'bags' },
+      { id: 2, name: 'Yam', quantity: 30, price: 25000, unit: 'bags' },
+      { id: 3, name: 'Maize', quantity: 40, price: 12000, unit: 'bags' },
+      { id: 4, name: 'Rice', quantity: 25, price: 35000, unit: 'bags' },
+      { id: 5, name: 'Beans', quantity: 20, price: 28000, unit: 'bags' },
+      { id: 6, name: 'Tomatoes', quantity: 15, price: 8000, unit: 'crates' },
+      { id: 7, name: 'Peppers', quantity: 10, price: 6000, unit: 'crates' },
+      { id: 8, name: 'Onions', quantity: 12, price: 5000, unit: 'bags' },
+    ];
+
+    let productions = [
+      { id: 1, crop: 'Cassava', date: '2026-04-01', quantity: 50, field: 'Ogun State Farm', notes: 'Good harvest' },
+      { id: 2, crop: 'Yam', date: '2026-04-05', quantity: 30, field: 'Oyo State Farm', notes: 'Excellent yield' },
+      { id: 3, crop: 'Maize', date: '2026-04-10', quantity: 40, field: 'Kano Farm', notes: 'Average harvest' },
+      { id: 4, crop: 'Tomatoes', date: '2026-04-12', quantity: 15, field: 'Delta Farm', notes: 'Dry season harvest' },
+    ];
+
+    let sales = [
+      { id: 1, crop: 'Cassava', date: '2026-04-05', quantity: 20, revenue: 300000, buyer: 'Wholesaler' },
+      { id: 2, crop: 'Yam', date: '2026-04-08', quantity: 10, revenue: 250000, buyer: 'Local Market' },
+      { id: 3, crop: 'Rice', date: '2026-04-10', quantity: 15, revenue: 525000, buyer: 'Food Processing Co' },
+      { id: 4, crop: 'Tomatoes', date: '2026-04-12', quantity: 8, revenue: 64000, buyer: 'Restaurant' },
+    ];
+
+    let tasks = [
+      { id: 1, task: 'Plant Cassava', date: '2026-04-20', status: 'Pending', priority: 'High' },
+      { id: 2, task: 'Harvest Yam', date: '2026-04-21', status: 'Completed', priority: 'High' },
+      { id: 3, task: 'Apply Fertilizer', date: '2026-04-22', status: 'Pending', priority: 'Medium' },
+      { id: 4, task: 'Pest Control', date: '2026-04-23', status: 'Pending', priority: 'Medium' },
+      { id: 5, task: 'Weeding', date: '2026-04-25', status: 'Pending', priority: 'Low' },
+      { id: 6, task: 'Sell at Market', date: '2026-04-26', status: 'Pending', priority: 'High' },
+    ];
+
+    let currentFilter = 'all';
+
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      document.getElementById('nav-' + pageId).classList.add('active');
+    }
+
+    // Inventory Functions
+    function renderInventory() {
+      const tbody = document.getElementById('inventory-table');
+      tbody.innerHTML = inventory.map(crop => `
+        <tr>
+          <td><strong>${crop.name}</strong></td>
+          <td>${crop.quantity}</td>
+          <td>${crop.unit}</td>
+          <td>₦${crop.price.toLocaleString()}</td>
+          <td>₦${(crop.quantity * crop.price).toLocaleString()}</td>
+          <td>
+            <button class="btn btn-danger btn-small" onclick="deleteInventory(${crop.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('inv-total-crops').textContent = inventory.length;
+      document.getElementById('inv-total-units').textContent = inventory.reduce((sum, c) => sum + c.quantity, 0);
+      document.getElementById('inv-total-value').textContent = '₦' + inventory.reduce((sum, c) => sum + (c.quantity * c.price), 0).toLocaleString();
+    }
+
+    function toggleInventoryForm() {
+      const form = document.getElementById('inventory-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addInventory() {
+      const name = document.getElementById('inv-name').value;
+      const quantity = parseInt(document.getElementById('inv-quantity').value);
+      const unit = document.getElementById('inv-unit').value;
+      const price = parseFloat(document.getElementById('inv-price').value);
+
+      if (name && quantity && price) {
+        inventory.push({ id: Date.now(), name, quantity, unit, price });
+        renderInventory();
+        toggleInventoryForm();
+        document.getElementById('inv-name').value = '';
+        document.getElementById('inv-quantity').value = '';
+        document.getElementById('inv-price').value = '';
+      }
+    }
+
+    function deleteInventory(id) {
+      inventory = inventory.filter(c => c.id !== id);
+      renderInventory();
+    }
+
+    // Production Functions
+    function renderProduction() {
+      const tbody = document.getElementById('production-table');
+      tbody.innerHTML = productions.map(p => `
+        <tr>
+          <td>${new Date(p.date).toLocaleDateString()}</td>
+          <td><strong>${p.crop}</strong></td>
+          <td>${p.field}</td>
+          <td>${p.quantity} units</td>
+          <td>${p.notes || '-'}</td>
+          <td>
+            <button class="btn btn-danger btn-small" onclick="deleteProduction(${p.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('prod-total-harvests').textContent = productions.length;
+      document.getElementById('prod-total-units').textContent = productions.reduce((sum, p) => sum + p.quantity, 0);
+      document.getElementById('prod-crops-count').textContent = [...new Set(productions.map(p => p.crop))].length;
+    }
+
+    function toggleProductionForm() {
+      const form = document.getElementById('production-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addProduction() {
+      const crop = document.getElementById('prod-crop').value;
+      const date = document.getElementById('prod-date').value;
+      const field = document.getElementById('prod-field').value;
+      const quantity = parseInt(document.getElementById('prod-quantity').value);
+      const notes = document.getElementById('prod-notes').value;
+
+      if (crop && date && quantity) {
+        productions.push({ id: Date.now(), crop, date, field, quantity, notes });
+        renderProduction();
+        toggleProductionForm();
+        document.getElementById('prod-crop').value = '';
+        document.getElementById('prod-date').value = '';
+        document.getElementById('prod-field').value = '';
+        document.getElementById('prod-quantity').value = '';
+        document.getElementById('prod-notes').value = '';
+      }
+    }
+
+    function deleteProduction(id) {
+      productions = productions.filter(p => p.id !== id);
+      renderProduction();
+    }
+
+    // Sales Functions
+    function renderSales() {
+      const tbody = document.getElementById('sales-table');
+      tbody.innerHTML = sales.map(s => `
+        <tr>
+          <td>${new Date(s.date).toLocaleDateString()}</td>
+          <td><strong>${s.crop}</strong></td>
+          <td>${s.buyer || '-'}</td>
+          <td>${s.quantity} units</td>
+          <td style="color: var(--success-color); font-weight: 600;">₦${s.revenue.toLocaleString()}</td>
+          <td>
+            <button class="btn btn-danger btn-small" onclick="deleteSale(${s.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const totalRevenue = sales.reduce((sum, s) => sum + s.revenue, 0);
+      const totalQty = sales.reduce((sum, s) => sum + s.quantity, 0);
+      
+      document.getElementById('sales-total-count').textContent = sales.length;
+      document.getElementById('sales-total-revenue').textContent = '₦' + totalRevenue.toLocaleString();
+      document.getElementById('sales-avg-price').textContent = '₦' + (totalQty > 0 ? (totalRevenue / totalQty).toFixed(0) : 0);
+    }
+
+    function toggleSalesForm() {
+      const form = document.getElementById('sales-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addSale() {
+      const crop = document.getElementById('sale-crop').value;
+      const date = document.getElementById('sale-date').value;
+      const buyer = document.getElementById('sale-buyer').value;
+      const quantity = parseInt(document.getElementById('sale-quantity').value);
+      const revenue = parseFloat(document.getElementById('sale-revenue').value);
+
+      if (crop && date && quantity && revenue) {
+        sales.push({ id: Date.now(), crop, date, buyer, quantity, revenue });
+        renderSales();
+        toggleSalesForm();
+        document.getElementById('sale-crop').value = '';
+        document.getElementById('sale-date').value = '';
+        document.getElementById('sale-buyer').value = '';
+        document.getElementById('sale-quantity').value = '';
+        document.getElementById('sale-revenue').value = '';
+      }
+    }
+
+    function deleteSale(id) {
+      sales = sales.filter(s => s.id !== id);
+      renderSales();
+    }
+
+    // Tasks Functions
+    function renderTasks() {
+      const filtered = currentFilter === 'all' ? tasks : tasks.filter(t => t.status === currentFilter);
+      const tbody = document.getElementById('tasks-table');
+      tbody.innerHTML = filtered.map(t => `
+        <tr>
+          <td><strong>${t.task}</strong></td>
+          <td>${new Date(t.date).toLocaleDateString()}</td>
+          <td><span class="priority-${t.priority.toLowerCase()}">${t.priority}</span></td>
+          <td><span class="status-badge ${t.status.toLowerCase()}">${t.status}</span></td>
+          <td>
+            <div class="btn-group">
+              <button class="btn btn-secondary btn-small" onclick="toggleTaskStatus(${t.id})">
+                ${t.status === 'Pending' ? 'Complete' : 'Undo'}
+              </button>
+              <button class="btn btn-danger btn-small" onclick="deleteTask(${t.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tasks-total').textContent = tasks.length;
+      document.getElementById('tasks-pending').textContent = tasks.filter(t => t.status === 'Pending').length;
+      document.getElementById('tasks-completed').textContent = tasks.filter(t => t.status === 'Completed').length;
+    }
+
+    function filterTasks(status) {
+      currentFilter = status;
+      renderTasks();
+    }
+
+    function toggleTasksForm() {
+      const form = document.getElementById('tasks-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function addTask() {
+      const task = document.getElementById('task-desc').value;
+      const date = document.getElementById('task-date').value;
+      const priority = document.getElementById('task-priority').value;
+
+      if (task && date) {
+        tasks.push({ id: Date.now(), task, date, status: 'Pending', priority });
+        renderTasks();
+        toggleTasksForm();
+        document.getElementById('task-desc').value = '';
+        document.getElementById('task-date').value = '';
+      }
+    }
+
+    function toggleTaskStatus(id) {
+      tasks = tasks.map(t => t.id === id ? { ...t, status: t.status === 'Pending' ? 'Completed' : 'Pending' } : t);
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      renderTasks();
+    }
+
+    // Initialize
+    renderInventory();
+    renderProduction();
+    renderSales();
+    renderTasks();
+  </script>
+</body>
+</html>
